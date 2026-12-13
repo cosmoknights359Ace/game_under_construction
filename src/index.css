@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: #07090c;
+    color: #eceae4;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+}
+
+/* Slow continuous Ken Burns motion on Layer 1 background */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.085) translate3d(-1.4%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+/* Alternate drift for window shot */
+@keyframes kenBurnsDrift {
+  0% {
+    transform: scale(1.03) translate3d(-0.8%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.095) translate3d(1.1%, -0.9%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(-0.8%, 0%, 0);
+  }
+}
+
+/* Impact screen shake for high-tension beats */
+@keyframes stageShake {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  14% {
+    transform: translate3d(-9px, 4px, 0) rotate(-0.35deg);
+  }
+  28% {
+    transform: translate3d(8px, -5px, 0) rotate(0.3deg);
+  }
+  42% {
+    transform: translate3d(-6px, -3px, 0) rotate(-0.2deg);
+  }
+  58% {
+    transform: translate3d(5px, 3px, 0) rotate(0.15deg);
+  }
+  76% {
+    transform: translate3d(-3px, 1px, 0) rotate(-0.08deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+/* Subtle police strobe ambient wash on alley window scene */
+@keyframes strobeWash {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  42% {
+    opacity: 0.24;
+  }
+  48% {
+    opacity: 0.04;
+  }
+  56% {
+    opacity: 0.2;
+  }
+}
+
+/* Subtle idle breathing for character layer */
+@keyframes characterBreath {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.006);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ken-burns-alt {
+  animation: kenBurnsDrift 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-stage-shake {
+  animation: stageShake 420ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.animate-strobe-wash {
+  animation: strobeWash 3.4s ease-in-out infinite;
+}
+
+.animate-character-breath {
+  animation: characterBreath 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle film grain overlay (pure CSS, zero network requests) */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-ken-burns-alt,
+  .animate-character-breath,
+  .animate-strobe-wash {
+    animation: none;
+  }
+  .animate-stage-shake {
+    animation-duration: 120ms;
+  }
+}

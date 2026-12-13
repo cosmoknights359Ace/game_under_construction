@@ -1,0 +1,6 @@
+{
+  "name": "The Safe House",
+  "description": "A 2D cinematic choice-based neo-noir narrative thriller with timed decisions, hidden trust and tension consequences, procedural heartbeat audio, and branching endings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
